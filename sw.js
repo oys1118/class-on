@@ -9,7 +9,7 @@ const ANY = { ignoreVary: true }
 
 // 배포용으로 만들 때(npm run build) 뒤에 만든 시각이 저절로 붙는다(vite.config.ts).
 // 이름이 바뀌면 화면에 '새 버전' 안내가 뜨고, 지난 버전 파일이 정리된다
-const CACHE = 'class-on-shell-20261217001810'
+const CACHE = 'class-on-shell-20261217002119'
 
 /** 두 입구. 주소 → 저장 이름 */
 const PAGES = ['./index.html', './student.html']
