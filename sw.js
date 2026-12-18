@@ -9,7 +9,7 @@ const ANY = { ignoreVary: true }
 
 // 배포용으로 만들 때(npm run build) 뒤에 만든 시각이 저절로 붙는다(vite.config.ts).
 // 이름이 바뀌면 화면에 '새 버전' 안내가 뜨고, 지난 버전 파일이 정리된다
-const CACHE = 'class-on-shell-20261218053154'
+const CACHE = 'class-on-shell-20261218060756'
 
 /** 두 입구. 주소 → 저장 이름 */
 const PAGES = ['./index.html', './student.html']
@@ -125,5 +125,30 @@ self.addEventListener('fetch', (event) => {
           return res
         }),
     ),
+  )
+})
+
+// 휴대폰 알림: 알림에는 내용이 없다. 늘 같은 문장만 띄우고, 내용은 앱을 열어 잠긴 상자에서 읽는다
+self.addEventListener('push', (event) => {
+  event.waitUntil(
+    self.registration.showNotification('Class On 학생', {
+      body: '담임 선생님이 새 소식을 보냈어요. 눌러서 확인하세요.',
+      icon: './icon-192.png',
+      badge: './icon-192.png',
+      tag: 'class-on-new',
+      renotify: true,
+    }),
+  )
+})
+
+// 알림을 누르면 학생 화면을 연다(이미 열려 있으면 그 창으로)
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      const open = list.find((c) => new URL(c.url).pathname.endsWith('/student.html'))
+      if (open) return open.focus()
+      return self.clients.openWindow(new URL('./student.html', self.registration.scope).href)
+    }),
   )
 })
