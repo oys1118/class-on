@@ -1,0 +1,1 @@
+import{xt as e}from"./docText-yEIU0ni8.js";var t=e({default:()=>n}),n=new URL(`pdf.worker.min-CIqJB0yW.mjs`,import.meta.url).href;export{t as n,n as t};
